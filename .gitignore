@@ -427,4 +427,9 @@ FodyWeavers.xsd
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
 /TrendGuessr.Tasks/.env
-/TrendGuessr.Tasks/.env
+
+# database
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
