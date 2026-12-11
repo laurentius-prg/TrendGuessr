@@ -7,11 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-var connectionString = builder.Configuration.GetConnectionString("DbConnectionString") ?? 
+var connectionString = builder.Configuration.GetConnectionString("default") ?? 
     throw new InvalidOperationException("Missing database connectionString");
 builder.Services.AddSingleton(new Database(connectionString));
 var app = builder.Build();
-await SharedEndpoints.InitTablesAsync(app.Services.GetRequiredService<Database>());
+await DatabaseInitializer.InitTablesAsync(app.Services.GetRequiredService<Database>());
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
