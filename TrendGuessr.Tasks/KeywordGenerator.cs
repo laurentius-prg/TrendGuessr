@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using TrendGuessr.Shared.Models;
 
 namespace TrendGuessr.Tasks
 {
@@ -56,25 +57,31 @@ namespace TrendGuessr.Tasks
                 Console.WriteLine(m.Name);
             }
              */
-            /* TEST OUTPUT */ Console.WriteLine("Initiating AI");
+            /* TEST OUTPUT */
+            Console.WriteLine("Initiating AI");
             foreach (string geminiModel in geminiModels)
             {
                 var model = googleAI.CreateGenerativeModel(geminiModel);
-                /* TEST OUTPUT */ Console.WriteLine("Model initiated.");
+                /* TEST OUTPUT */
+                Console.WriteLine("Model initiated.");
                 for (int i = 1; i <= MAX_ATTEMPTS; i++)
                 {
-                    /* TEST OUTPUT */ Console.WriteLine("Attempt " + i + ":");
+                    /* TEST OUTPUT */
+                    Console.WriteLine("Attempt " + i + ":");
                     try
                     {
                         var response = await model.GenerateContentAsync(request);
-                        /* TEST OUTPUT */  Console.WriteLine("Response received.");
+                        /* TEST OUTPUT */
+                        Console.WriteLine("Response received.");
                         string text = response.Text();
-                        /* TEST OUTPUT */ Console.WriteLine("Converted to text.");
+                        /* TEST OUTPUT */
+                        Console.WriteLine("Converted to text.");
                         Console.WriteLine(text);
                         // Outputs list of keywords to console for verification.
                         Console.WriteLine();
                         result = JsonSerializer.Deserialize<List<string>>(text);
-                        /* TEST OUTPUT */  Console.WriteLine("Converted to keywords.");
+                        /* TEST OUTPUT */
+                        Console.WriteLine("Converted to keywords.");
                         foreach (var keyword in result)
                         {
                             Console.WriteLine(keyword);
@@ -102,9 +109,11 @@ namespace TrendGuessr.Tasks
 
             foreach (var keyword in keywords)
             {
-                /* TEST OUTPUT */ Console.WriteLine("Fetching trend " + keyword + "...");
+                /* TEST OUTPUT */
+                Console.WriteLine("Fetching trend " + keyword + "...");
                 Trend trend = await FetchTrendAsync(keyword);
-                /* TEST OUTPUT */ Console.WriteLine("Trend fetched: " + trend.ToString());
+                /* TEST OUTPUT */
+                Console.WriteLine("Trend fetched: " + trend.ToString());
                 if (trend != null) trends.Add(trend);   // skip bad keywords, keep the rest
             }
 
@@ -171,18 +180,21 @@ namespace TrendGuessr.Tasks
             {
                 if (doc.RootElement.TryGetProperty("error", out JsonElement error))
                 {
-                    /* TEST OUTPUT */ Console.WriteLine("root error: " + error.GetString());
+                    /* TEST OUTPUT */
+                    Console.WriteLine("root error: " + error.GetString());
                     return null;
                 }
                 JsonElement images;
                 if (!doc.RootElement.TryGetProperty("images_results", out images) ||
                     images.GetArrayLength() == 0)
                 {
-                    /* TEST OUTPUT */ Console.WriteLine("images error:" + body.ToString());
+                    /* TEST OUTPUT */
+                    Console.WriteLine("images error:" + body.ToString());
                     return null;
                 }
                 string imageUrl = images[0].GetProperty("original").GetString();
-                /* TEST OUTPUT */ Console.WriteLine("Image URL fetched: " + imageUrl);
+                /* TEST OUTPUT */
+                Console.WriteLine("Image URL fetched: " + imageUrl);
                 return imageUrl;
             }
         }

@@ -1,11 +1,11 @@
-﻿namespace TrendGuessr.API
+﻿namespace TrendGuessr.Shared.Models
 {
-    public class Guess
+    public sealed class Guess
     {
         public int Id { get; set; }
         public int TrendId { get; set; }
         public int UserGuessYear { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
     }
 }
+

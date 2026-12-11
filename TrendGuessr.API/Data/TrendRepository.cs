@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using TrendGuessr.Shared.Models;
 
 namespace TrendGuessr.API.Data
 {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Threading;
 using TrendGuessr.Services;
+using TrendGuessr.Shared.Models;
 
 namespace TrendGuessr
 {

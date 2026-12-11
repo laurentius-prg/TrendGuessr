@@ -5,12 +5,21 @@ VisualStudioVersion = 17.14.37411.7
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr", "TrendGuessr\TrendGuessr.csproj", "{4B930C64-316E-46CA-B01A-7858A686783C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr.Tasks", "TrendGuessr.Tasks\TrendGuessr.Tasks.csproj", "{2EF71CC1-0DC8-46F7-BD16-ED1E66A65B68}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr.Tasksies", "TrendGuessr.Tasks\TrendGuessr.Tasksies.csproj", "{2EF71CC1-0DC8-46F7-BD16-ED1E66A65B68}"
+	ProjectSection(ProjectDependencies) = postProject
+		{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5} = {FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr.API", "TrendGuessr.API\TrendGuessr.API.csproj", "{E823D921-9B80-48F1-A89A-34E72DCB647D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr.Shared", "TrendGuessr.Shared\TrendGuessr.Shared.csproj", "{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrendGuessr.Tasks", "TrendGuessr.Tasks\TrendGuessr.Tasks.csproj", "{438D31F0-2404-9107-5382-99EFD8D02BD5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,6 +35,18 @@ Global
 		{2EF71CC1-0DC8-46F7-BD16-ED1E66A65B68}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2EF71CC1-0DC8-46F7-BD16-ED1E66A65B68}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2EF71CC1-0DC8-46F7-BD16-ED1E66A65B68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E823D921-9B80-48F1-A89A-34E72DCB647D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E823D921-9B80-48F1-A89A-34E72DCB647D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E823D921-9B80-48F1-A89A-34E72DCB647D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E823D921-9B80-48F1-A89A-34E72DCB647D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBF5EE30-470D-4716-B2FC-DB1A701CDEA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{438D31F0-2404-9107-5382-99EFD8D02BD5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{438D31F0-2404-9107-5382-99EFD8D02BD5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{438D31F0-2404-9107-5382-99EFD8D02BD5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{438D31F0-2404-9107-5382-99EFD8D02BD5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

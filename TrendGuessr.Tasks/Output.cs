@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Web.Script.Serialization;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
+using TrendGuessr.Shared.Models;
 
 namespace TrendGuessr.Tasks
 {
@@ -28,7 +28,7 @@ namespace TrendGuessr.Tasks
                 try
                 {
                     List<Trend> trends = JsonSerializer.Deserialize<List<Trend>>(File.ReadAllText(path));
-                return trends.ToDictionary(t => t.Keyword, t => t);
+                    return trends.ToDictionary(t => t.Keyword, t => t);
                 }
                 catch
                 {
