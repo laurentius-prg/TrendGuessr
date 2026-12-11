@@ -1,4 +1,4 @@
-﻿namespace TrendGuessr.API.Models
+﻿namespace TrendGuessr.API
 {
     public class Guess
     {
