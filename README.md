@@ -13,12 +13,14 @@ The solution has two projects:
    2. Fetches each keyword's Google Trends timeline and their images through [SerpApi](https://serpapi.com/)
    3. Averages each months' interest per year and picks the peak year, fetches image URL.
    4. Writes the result to `TrendGuessr/wwwroot/data/trends.json`.
-2. **TrendGuessr** (Blazor WebAssembly app). The game itself. It only reads `trends.json`, so it needs no server, no database and no API keys at runtime.
+2. **TrendGuessr.API** (WIP, ASP.NET Core API). Uses SQLite (with Dapper). Planned to record guesses of players and trends.
+3. **TrendGuessr.Shared** (Class library). Contains models shared between the other projects.
+4. **TrendGuessr** (Blazor WebAssembly app). The game itself. It only reads `trends.json`, so it needs no server, no database and no API keys at runtime.
+
 
 ```
 TrendGuessr/             Blazor WASM front end (this is what gets deployed)
   Layout/                MainLayout
-  Models/                Trend model
   Pages/                 Home, Play, Results
   Services/              Game state and data logic
   wwwroot/
@@ -30,6 +32,9 @@ TrendGuessr.Tasks/       Console app that generates trends.json
   KeywordGenerator.cs    Keyword generator alongside said keyword data (peak year, image) gathering
   Output.cs              trends.json serialization and deserialization
   Program.cs             Pipeline entry point
+TrendGuessr.API/         ASP.NET Core minimal API with SQLite and Dapper (WIP)
+TrendGuessr.Shared/      Class library project for storing models used across all projects
+  Models/                Shared model classes
 ```
 
 ## Getting started
@@ -85,14 +90,12 @@ Note: each run uses SerpApi quota (two requests per keyword) and Gemini quota.
 
 ## Tech stack
 
-C#, .NET, Blazor WebAssembly, [NES.css](https://github.com/nostalgic-css/NES.css) for the retro UI, SerpApi (Google Trends), Gemini API via [Google_GenerativeAI](https://github.com/gunpal5/Google_GenerativeAI) for keyword generation, hosted on Vercel.
+C#, .NET, Blazor WebAssembly, ASP.NET Core,  [NES.css](https://github.com/nostalgic-css/NES.css) for the retro UI, SerpApi (Google Trends), Gemini API via [Google_GenerativeAI](https://github.com/gunpal5/Google_GenerativeAI) for keyword generation, [Dapper](https://github.com/DapperLib/Dapper), hosted on Vercel.
 
-## Acknowledgements
-
-- Trend data from Google Trends via [SerpApi](https://serpapi.com/).
-- Gemini access via [Google_GenerativeAI](https://github.com/gunpal5/Google_GenerativeAI) by gunpal5 (MIT).
-- UI styling by [NES.css](https://github.com/nostalgic-css/NES.css) (MIT).
-- Font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) by CodeMan38 (SIL Open Font License).
+## Future plans
+- Finish TrendGuessr.API functionality.
+- Make players be able to view a histogram of guesses made by other players after each guess (or at the end)
+- Change Trend fetching functionality 
 
 ## License
 
