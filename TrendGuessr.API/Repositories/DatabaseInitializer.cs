@@ -1,12 +1,16 @@
 ﻿using Dapper;
 using Microsoft.Data.Sqlite;
+using System.Data;
 using System.Runtime.InteropServices.Marshalling;
 
 namespace TrendGuessr.API
 {
-    public static class DatabaseInitializer
+    public class DatabaseInitializer
     {
-        public static async Task InitTablesAsync(Database db)
+        private readonly IDbConnection db;
+        public DatabaseInitializer(IDbConnection db) => this.db = db;
+
+        public async Task InitTablesAsync()
         {
             const string sql = @"
                 create table if not exists Trends (
@@ -24,8 +28,7 @@ namespace TrendGuessr.API
                 create index if not exists INDEX_Guesses_TrendId_UserGuessYear 
                 on Guesses(TrendId, UserGuessYear);
                 ";
-            using var connection = db.CreateConnection();
-            await connection.ExecuteAsync(sql);
+            await db.ExecuteAsync(sql);
         }
 
     }

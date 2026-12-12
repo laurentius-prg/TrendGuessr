@@ -1,11 +1,14 @@
 ﻿using Dapper;
+using System.Data;
 using TrendGuessr.Shared.Models;
 
-namespace TrendGuessr.API.Data
+namespace TrendGuessr.API
 {
-    public static class GuessRepository
+    public class GuessRepository
     {
-        public static async Task<IEnumerable<YearGuessCount>> GetYearGuessCountsAsync(Database db, int TrendId)
+        private readonly IDbConnection db;
+        public GuessRepository(IDbConnection db) => this.db = db;
+        public async Task<IEnumerable<YearGuessCount>> GetYearGuessCountsAsync(int TrendId)
         {
             const string sql = @"
                 select UserGuessYear, count(*) as Count
@@ -13,18 +16,16 @@ namespace TrendGuessr.API.Data
                 where TrendId = @TrendId
                 group by UserGuessYear
             ";
-            using var connection = db.CreateConnection();
-            var trends = await connection.QueryAsync<YearGuessCount>(sql);
+            var trends = await db.QueryAsync<YearGuessCount>(sql);
             return trends;
         }
-        public static async Task<Guess> AddAsync(Database db, Guess guess)
+        public async Task<Guess> CreateAsync(Guess guess)
         {
             const string sql = @"
                 insert Guess(TrendId, UserGuessYear, CreatedAt) values (@TrendId, @UserGuessYear, @CreatedAt);
                 select last_insert_rowid();
             ";
-            using var connection = db.CreateConnection();
-            int createdId = await connection.ExecuteScalarAsync<int>(sql, new
+            int createdId = await db.ExecuteScalarAsync<int>(sql, new
             {
                 guess.TrendId,
                 guess.UserGuessYear,

@@ -1,4 +1,6 @@
+using Microsoft.Data.Sqlite;
 using Microsoft.OpenApi.Models;
+using System.Data;
 using TrendGuessr.API;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,9 +11,13 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("default") ?? 
     throw new InvalidOperationException("Missing database connectionString");
-builder.Services.AddSingleton(new Database(connectionString));
+builder.Services.AddScoped<IDbConnection>(_ => new SqliteConnection(connectionString));
 var app = builder.Build();
-await DatabaseInitializer.InitTablesAsync(app.Services.GetRequiredService<Database>());
+using (var scope = app.Services.CreateScope())
+{
+    var initializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
+    await initializer.InitTablesAsync();
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -22,4 +28,5 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 //app.MapGet();
+app.MapControllers();
 app.Run();
