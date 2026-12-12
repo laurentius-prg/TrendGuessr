@@ -12,10 +12,12 @@ builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetConnectionString("default") ?? 
     throw new InvalidOperationException("Missing database connectionString");
 builder.Services.AddScoped<IDbConnection>(_ => new SqliteConnection(connectionString));
+builder.Services.AddScoped<IGuessService, GuessService>();
+builder.Services.AddScoped<ITrendService, TrendService>();
 var app = builder.Build();
-using (var scope = app.Services.CreateScope())
+using (var connection = new SqliteConnection(connectionString))
 {
-    var initializer = scope.ServiceProvider.GetRequiredService<DatabaseInitializer>();
+    var initializer = new DatabaseInitializer(connection);
     await initializer.InitTablesAsync();
 }
 
@@ -28,5 +30,4 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 //app.MapGet();
-app.MapControllers();
 app.Run();
