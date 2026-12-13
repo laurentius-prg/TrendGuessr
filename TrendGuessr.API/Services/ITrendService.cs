@@ -1,6 +1,6 @@
 ﻿using TrendGuessr.Shared.Models;
 
-namespace TrendGuessr.API.Services
+namespace TrendGuessr.API
 {
     public interface ITrendService
     {
