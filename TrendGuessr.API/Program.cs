@@ -2,6 +2,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.OpenApi.Models;
 using System.Data;
 using TrendGuessr.API;
+using TrendGuessr.API.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,8 @@ using (var connection = new SqliteConnection(connectionString))
     var initializer = new DatabaseInitializer(connection);
     await initializer.InitTablesAsync();
 }
+app.MapTrendEndpoints();
+app.MapGuessEndpoints();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -29,5 +32,4 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-//app.MapGet();
 app.Run();
